@@ -1,0 +1,2 @@
+import ts from 'typescript-eslint'
+export default [{files:['**/*.ts','**/*.tsx','**/*.cjs','**/*.mjs','**/*.js'],languageOptions:{parser:ts.parser,parserOptions:{ecmaFeatures:{jsx:true}}},rules:{'no-unreachable':'error','no-dupe-keys':'error','no-constant-condition':'error','no-debugger':'error','no-eval':'error','no-unsafe-finally':'error','no-async-promise-executor':'error','no-duplicate-case':'error','no-self-assign':'error','valid-typeof':'error','eqeqeq':'error'}}]

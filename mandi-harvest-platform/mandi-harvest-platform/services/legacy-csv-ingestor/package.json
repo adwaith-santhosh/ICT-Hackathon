@@ -1,0 +1,21 @@
+{
+  "name": "@mandi/legacy-csv-ingestor",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "ingest:csv": "ts-node ingest.ts",
+    "start": "node dist/ingest.js --daily"
+  },
+  "dependencies": {
+    "csv-parse": "^7.0.3",
+    "ioredis": "^5.3.2",
+    "pg": "^8.11.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/pg": "^8.11.4",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.2"
+  }
+}

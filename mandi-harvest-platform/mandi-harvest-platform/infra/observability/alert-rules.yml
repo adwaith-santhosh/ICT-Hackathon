@@ -1,0 +1,32 @@
+groups:
+  - name: mandi_rural_sla_alerts
+    rules:
+      - alert: HighBFFErrorRate
+        expr: rate(bff_http_requests_total{status=~"5.."}[1m]) > 0.05
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "High 5xx error rate on Mandi BFF"
+      - alert: FarmerAlertHasNoConnectedClients
+        expr: increase(bff_websocket_send_attempts_total{event_type="LIVE_ALERT",outcome="no_clients"}[5m]) > 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "A live farmer alert had no connected dashboard clients"
+      - alert: FarmerAlertWebSocketSendFailed
+        expr: rate(bff_websocket_send_attempts_total{event_type="LIVE_ALERT",outcome="failed"}[5m]) > 0
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "A live farmer alert could not be written to a WebSocket"
+      - alert: SlowBFF
+        expr: histogram_quantile(0.95, sum by (le) (rate(mandi_seconds_bucket[5m]))) > 2
+        for: 2m
+      - alert: ServiceUnavailable
+        expr: up == 0 or mandi_ready == 0
+        for: 30s
+      - alert: EventPipelineFailure
+        expr: increase(mandi_worker_failures_total[5m]) > 0 or increase(mandi_operations_total{action="dispatch_failure"}[5m]) > 0

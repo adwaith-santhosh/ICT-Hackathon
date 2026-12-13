@@ -1,0 +1,8 @@
+{
+  "name": "mandi-platform-commands",
+  "private": true,
+  "scripts": {
+    "ingest:csv": "docker compose exec -T legacy-csv-ingestor node dist/ingest.js",
+    "demo:jump": "node services/legacy-csv-ingestor/demo-jump.cjs"
+  }
+}

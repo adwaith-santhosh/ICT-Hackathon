@@ -1,0 +1,75 @@
+name: CI and security scans
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install and build backend services
+        working-directory: ./mandi-harvest-platform/mandi-harvest-platform/services
+        run: |
+          npm ci
+          npm run build
+          npm test
+          npm run lint
+      - name: Audit backend dependencies
+        working-directory: ./mandi-harvest-platform/mandi-harvest-platform/services
+        run: npm audit --audit-level=high
+      - name: Install and build web app
+        working-directory: ./mandi-harvest-platform/mandi-harvest-platform/apps/mobile-web
+        run: |
+          npm ci
+          npm audit --audit-level=high
+          npx tsc --noEmit
+          npm run build:web
+          npx expo export --platform android --platform ios --output-dir dist-native
+      - name: Integration and browser tests
+        working-directory: mandi-harvest-platform/mandi-harvest-platform
+        run: |
+          docker compose up -d --build --wait
+          docker compose exec -T prometheus promtool check rules /etc/prometheus/alert-rules.yml
+          docker compose exec -T bff node scripts/legacy-csv-sync.js /feeds/demo-update.csv
+          docker compose exec -T bff node scripts/legacy-csv-sync.js /feeds/demo-update.csv | grep "Imported 0 "
+          cd services
+          npx playwright install --with-deps chromium
+          node test/api.cjs
+          node test/board-live.cjs
+          python3 -m http.server 8081 --directory ../apps/mobile-web/dist &
+          TEST_BOARD=1 node test/browser.mjs
+
+  filesystem-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan dependencies and source
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scanners: "vuln,secret"
+          scan-type: "fs"
+          scan-ref: "."
+          severity: "CRITICAL,HIGH"
+          exit-code: "1"
+
+  codeql-analysis:
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+      - uses: github/codeql-action/analyze@v3

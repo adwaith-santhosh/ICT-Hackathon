@@ -1,0 +1,22 @@
+{
+  "name": "krishimandi-services",
+  "private": true,
+  "workspaces": [
+    "bff",
+    "event-worker",
+    "legacy-csv-ingestor"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace @mandi/bff && npm run build --workspace @mandi/event-worker && npm run build --workspace @mandi/legacy-csv-ingestor",
+    "dev:bff": "npm run dev --workspace @mandi/bff",
+    "test": "node --test test/unit.cjs test/ingest.cjs",
+    "lint": "cd .. && eslint --config services/eslint.config.mjs services/bff/src services/event-worker/src services/bff/scripts services/test apps/mobile-web/src apps/mobile-web/mfes apps/mobile-web/App.tsx services/legacy-csv-ingestor/ingest.ts services/legacy-csv-ingestor/demo-jump.cjs",
+    "ingest:csv": "npm run ingest:csv --workspace @mandi/legacy-csv-ingestor --"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.2",
+    "typescript-eslint": "^8.75.0"
+  }
+}

@@ -1,0 +1,13 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Launch KrishiMandi Web",
+			"type": "shell",
+			"command": "cd mandi-harvest-platform/mandi-harvest-platform/apps/mobile-web && npm run web -- --port 8081",
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}

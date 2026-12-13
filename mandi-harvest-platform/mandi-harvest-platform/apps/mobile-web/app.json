@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "CropCircle",
+    "slug": "cropcircle",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#f5f7f2"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "web": {
+      "bundler": "metro",
+      "name": "CropCircle",
+      "shortName": "CropCircle",
+      "themeColor": "#2E7D32",
+      "backgroundColor": "#f5f7f2",
+      "display": "standalone"
+    }
+  }
+}

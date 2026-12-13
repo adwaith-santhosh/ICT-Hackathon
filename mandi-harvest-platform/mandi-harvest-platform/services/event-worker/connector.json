@@ -1,0 +1,13 @@
+{
+  "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+  "database.hostname": "postgres",
+  "database.port": "5432",
+  "database.user": "mandi_user",
+  "database.dbname": "mandi_db",
+  "topic.prefix": "mandi",
+  "table.include.list": "public.mandi_prices,public.bookings,public.truck_slots,public.regional_alert_events,public.outbox",
+  "plugin.name": "pgoutput",
+  "publication.autocreate.mode": "filtered",
+  "decimal.handling.mode": "string",
+  "time.precision.mode": "connect"
+}
